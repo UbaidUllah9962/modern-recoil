@@ -52,7 +52,7 @@ import {
   useRecoilState_TRANSITION_SUPPORT_UNSTABLE,
   useRecoilValueLoadable_TRANSITION_SUPPORT_UNSTABLE,
   RecoilEnv,
-} from 'recoil';
+} from 'modern-recoil';
 import * as React from 'react';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

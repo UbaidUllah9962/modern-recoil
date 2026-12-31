@@ -1,15 +1,15 @@
 {
-  "name": "@recoiljs/refine",
+  "name": "modern-recoil-refine",
   "publishConfig": {
     "access": "public"
   },
-  "version": "0.1.1",
+  "version": "0.8.0-alpha.0",
   "description": "A type-refinement / validator combinator library for mixed / unknown values in Flow or TypeScript",
   "main": "cjs/index.js",
   "module": "es/index.js",
   "unpkg": "umd/index.js",
   "types": "index.d.ts",
   "files": ["umd", "es", "cjs", "index.d.ts"],
-  "repository": "https://github.com/facebookexperimental/Recoil.git",
+  "repository": "https://github.com/UbaidUllah9962/modern-recoil.git",
   "license": "MIT"
 }

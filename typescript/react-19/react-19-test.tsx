@@ -1,7 +1,6 @@
 /**
  * Checks that the type definitions work in an app using the React 19 types.
  */
-import {string} from '@recoiljs/refine';
 import * as React from 'react';
 import {
   RecoilRoot,
@@ -12,8 +11,9 @@ import {
   useRecoilState,
   useRecoilValue,
   useRecoilValueLoadable,
-} from 'recoil';
-import {RecoilSync, syncEffect} from 'recoil-sync';
+} from 'modern-recoil';
+import {string} from 'modern-recoil-refine';
+import {RecoilSync, syncEffect} from 'modern-recoil-sync';
 
 // React.use() only exists in the React 19 types, so this fails if older types
 // are resolved by mistake.

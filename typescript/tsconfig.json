@@ -11,8 +11,10 @@
     "forceConsistentCasingInFileNames": true,
     "baseUrl": ".",
     "paths": {
-      "recoil": ["./recoil.d.ts"],
-      "@recoiljs/refine": ["./refine.d.ts"]
+      "modern-recoil": ["./recoil.d.ts"],
+      "modern-recoil-sync": ["./recoil-sync.d.ts"],
+      "modern-recoil-relay": ["./recoil-relay.d.ts"],
+      "modern-recoil-refine": ["./refine.d.ts"]
     }
   },
   "files": [

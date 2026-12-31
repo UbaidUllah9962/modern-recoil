@@ -10,7 +10,7 @@
  */
 
  import React = require('react');
- import { atom } from 'recoil';
+ import { atom } from 'modern-recoil';
  import {
      EnvironmentKey,
      RecoilRelayEnvironment,
@@ -20,7 +20,7 @@
      graphQLMutationEffect,
      graphQLSelector,
      graphQLSelectorFamily,
- } from 'recoil-relay';
+ } from 'modern-recoil-relay';
  import { IEnvironment, graphql } from 'relay-runtime';
  import { useRelayEnvironment } from 'react-relay';
 

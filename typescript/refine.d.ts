@@ -122,7 +122,7 @@ export function assertion<T>(
  * Example:
  *
  * ```javascript
- * import {coercion, record, string} from 'refine';
+ * import {coercion, record, string} from 'modern-recoil-refine';
  * import MyLogger from './MyLogger';
  *
  * const Person = record({
@@ -189,7 +189,7 @@ export interface OptionalPropertyChecker<T> {
  *
  * @example
  * ```jsx
- * import {object, string, optional} from 'refine';
+ * import {object, string, optional} from 'modern-recoil-refine';
  *
  * const checker = object({a: string(), b: optional(string())});
  * assert(checker({a: 1}).type === 'success');
@@ -363,7 +363,7 @@ export function date(): Checker<Date>;
  * For example:
  *
  * ```javascript
- * import {string, asType} from 'refine';
+ * import {string, asType} from 'modern-recoil-refine';
  *
  * opaque type ID = string;
  *
@@ -425,7 +425,7 @@ export function match<T>(...checkers: ReadonlyArray<Checker<T>>): Checker<T>;
  * For example:
  *
  * ```javascript
- * import {nullable, record, string} from 'refine';
+ * import {nullable, record, string} from 'modern-recoil-refine';
  *
  * const Options = record({
  *   // this must be a non-null string,
@@ -469,7 +469,7 @@ export function nullable<T>(
  * For example:
  *
  * ```javascript
- * import {voidable, record, string} from 'refine';
+ * import {voidable, record, string} from 'modern-recoil-refine';
  *
  * const Options = record({
  *   // this must be a string, or Options is not valid
@@ -525,7 +525,7 @@ export function withDefault<T>(checker: Checker<T>, fallback: T): Checker<T>;
  * For example:
  *
  * ```javascript
- * import {number, constraint} from 'refine';
+ * import {number, constraint} from 'modern-recoil-refine';
  *
  * const evenNumber = constraint(
  *   number(),

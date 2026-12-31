@@ -3,6 +3,8 @@
 ## UPCOMING
 **_Add new changes here as they land_**
 
+- **Breaking:** Rename the package from `@recoiljs/refine` to `modern-recoil-refine`, as this is now a community-maintained fork.
+
 ## 0.1.1 (2022-08-17)
 
 - Rename `boolean()` export to `bool()` since `boolean` is a reserved word (#1922, #1962, #1971)

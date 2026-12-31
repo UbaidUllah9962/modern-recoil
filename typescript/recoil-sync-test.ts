@@ -13,7 +13,7 @@
   DefaultValue,
   RecoilLoadable,
   AtomEffect,
-} from 'recoil';
+} from 'modern-recoil';
 import {
   // Keys
   ItemKey,
@@ -28,11 +28,11 @@ import {
   RecoilURLSyncJSON,
   RecoilURLSyncTransit,
   urlSyncEffect,
-} from 'recoil-sync';
+} from 'modern-recoil-sync';
 import {
   string,
   number,
-} from 'refine';
+} from 'modern-recoil-refine';
 
 // Keys
 const itemKey: ItemKey = 'str';
