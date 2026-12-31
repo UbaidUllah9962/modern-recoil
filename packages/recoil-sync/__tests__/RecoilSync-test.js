@@ -760,12 +760,10 @@ test('Listen to storage', async () => {
   ]);
   const storage2 = new Map([['recoil-sync listen to multiple storage', 'C2']]);
 
-  let updateItem1: (
-    ItemKey,
-    DefaultValue | Loadable<string> | string,
-  ) => void = () => {
-    throw new Error('Failed to register 1');
-  };
+  let updateItem1: (ItemKey, DefaultValue | Loadable<string> | string) => void =
+    () => {
+      throw new Error('Failed to register 1');
+    };
   let updateItems1: ItemSnapshot => void = _ => {
     throw new Error('Failed to register 1');
   };
@@ -987,8 +985,11 @@ test('Persist on read - async', async () => {
 
   const container = renderElements(
     <TestRecoilSync storage={storage}>
-      <ReadsAtom atom={atomA} />
-      <ReadsAtom atom={atomB} />
+      {/* Suspend inside so RecoilSync is mounted when using concurrent roots */}
+      <React.Suspense fallback="loading">
+        <ReadsAtom atom={atomA} />
+        <ReadsAtom atom={atomB} />
+      </React.Suspense>
     </TestRecoilSync>,
   );
 
