@@ -12,6 +12,7 @@ import type {Store} from '../Recoil_State';
 import type {MutableSnapshot} from 'Recoil_Snapshot';
 
 const {
+  IS_REACT_19_OR_LATER,
   getRecoilTestFn,
 } = require('recoil-shared/__test_utils__/Recoil_TestingUtils');
 
@@ -111,6 +112,12 @@ describe('initializeState', () => {
   testRecoil(
     'Atom Effects run with global initialization',
     async ({strictMode, concurrentMode}) => {
+      // React 19 reuses refs from the first of the StrictMode double renders, so
+      // the root's store is initialized one less time.
+      const strictRuns = concurrentMode && !IS_REACT_19_OR_LATER ? 4 : 3;
+      const expectedRuns = strictMode ? strictRuns : 2;
+      const expectedCleanups = expectedRuns - 1;
+
       let effectRan = 0;
       let effectCleanup = 0;
       const myAtom = atom<string>({
@@ -143,11 +150,11 @@ describe('initializeState', () => {
       // Effects are run when initialized with initializeState, even if not read.
       // Effects are run twice, once before initializeState, then again when rendering.
       expect(container1.textContent).toEqual('NO READ');
-      expect(effectRan).toEqual(strictMode ? (concurrentMode ? 4 : 3) : 2);
+      expect(effectRan).toEqual(expectedRuns);
 
       // Auto-release of the initializing snapshot
       await flushPromisesAndTimers();
-      expect(effectCleanup).toEqual(strictMode ? (concurrentMode ? 3 : 2) : 1);
+      expect(effectCleanup).toEqual(expectedCleanups);
 
       // Test again when atom is actually used by the root
       effectRan = 0;
@@ -160,9 +167,9 @@ describe('initializeState', () => {
 
       // Effects takes precedence
       expect(container2.textContent).toEqual('"EFFECT"');
-      expect(effectRan).toEqual(strictMode ? (concurrentMode ? 4 : 3) : 2);
+      expect(effectRan).toEqual(expectedRuns);
       await flushPromisesAndTimers();
-      expect(effectCleanup).toEqual(strictMode ? (concurrentMode ? 3 : 2) : 1);
+      expect(effectCleanup).toEqual(expectedCleanups);
     },
   );
 

@@ -1,19 +1,19 @@
 {
-  "name": "recoil-sync",
-  "version": "0.2.0",
+  "name": "modern-recoil-sync",
+  "version": "0.8.0-alpha.0",
   "description": "recoil-sync provides an add-on library to help synchronize Recoil state with external systems",
   "main": "cjs/index.js",
   "module": "es/index.js",
   "unpkg": "umd/index.js",
   "types": "index.d.ts",
   "files": ["umd", "es", "cjs", "index.d.ts"],
-  "repository": "https://github.com/facebookexperimental/Recoil.git",
+  "repository": "https://github.com/UbaidUllah9962/modern-recoil.git",
   "license": "MIT",
   "dependencies": {
     "transit-js": "^0.8.874",
-    "@recoiljs/refine": "^0.1.1"
+    "modern-recoil-refine": "^0.8.0-alpha.0"
   },
   "peerDependencies": {
-    "recoil": ">=0.7.3"
+    "modern-recoil": ">=0.8.0-alpha.0"
   }
 }

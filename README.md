@@ -1,6 +1,8 @@
-# Recoil &middot; [![NPM Version](https://img.shields.io/npm/v/recoil)](https://www.npmjs.com/package/recoil) [![Node.js CI](https://github.com/facebookexperimental/Recoil/workflows/Node.js%20CI/badge.svg)](https://github.com/facebookexperimental/Recoil/actions) [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/facebookexperimental/Recoil/blob/main/LICENSE) [![Follow on Twitter](https://img.shields.io/twitter/follow/recoiljs?label=Follow%20Recoil&style=social)](https://twitter.com/recoiljs)
+# Modern Recoil &middot; [![NPM Version](https://img.shields.io/npm/v/modern-recoil)](https://www.npmjs.com/package/modern-recoil) [![Node.js CI](https://github.com/UbaidUllah9962/modern-recoil/actions/workflows/nodejs.yml/badge.svg)](https://github.com/UbaidUllah9962/modern-recoil/actions) [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/UbaidUllah9962/modern-recoil/blob/main/LICENSE)
 
-Recoil is an experimental state management framework for React.
+Modern Recoil is a community-maintained fork of [Recoil](https://github.com/facebookexperimental/Recoil), the state management library for React. It has the same API and adds support for React 19.
+
+The original Recoil website and documentation still apply, except that packages are imported from their `modern-recoil` names.
 
 Website: https://recoiljs.org
 
@@ -16,26 +18,37 @@ Tutorials: https://recoiljs.org/resources
 
 ## Installation
 
-The Recoil package lives in [npm](https://www.npmjs.com/get-npm).  Please see the [installation guide](https://recoiljs.org/docs/introduction/installation)
-
-
-To install the latest stable version, run the following command:
+Install the package from [npm](https://www.npmjs.com/package/modern-recoil):
 
 ```shell
-npm install recoil
+npm install modern-recoil
 ```
 
 Or if you're using [yarn](https://classic.yarnpkg.com/en/docs/install/):
 
 ```shell
-yarn add recoil
+yarn add modern-recoil
 ```
 
-Or if you're using [bower](https://bower.io/#install-bower):
+### Packages
 
-```shell
-bower install --save recoil
+| Package | Replaces | React 19 |
+| --- | --- | --- |
+| `modern-recoil` | `recoil` | Yes |
+| [`modern-recoil-sync`](https://github.com/UbaidUllah9962/modern-recoil/blob/main/README-recoil-sync.md) | `recoil-sync` | Yes |
+| [`modern-recoil-refine`](https://github.com/UbaidUllah9962/modern-recoil/blob/main/README-refine.md) | `@recoiljs/refine` | Yes |
+| [`modern-recoil-relay`](https://github.com/UbaidUllah9962/modern-recoil/blob/main/README-recoil-relay.md) | `recoil-relay` | Not yet |
+
+### Migrating from Recoil
+
+Replace the packages and update the imports:
+
+```diff
+-import {RecoilRoot, atom} from 'recoil';
++import {RecoilRoot, atom} from 'modern-recoil';
 ```
+
+Don't use `recoil` and `modern-recoil` together in the same app. They are separate copies which don't share state, so atoms from one don't work in the `<RecoilRoot>` of the other. This includes other libraries which import `recoil`.
 
 ## Contributing
 

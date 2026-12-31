@@ -1,14 +1,14 @@
 {
-  "name": "recoil",
-  "version": "0.7.7",
-  "description": "Recoil - A state management library for React",
+  "name": "modern-recoil",
+  "version": "0.8.0-alpha.0",
+  "description": "Modern Recoil - A community-maintained fork of Recoil for React",
   "main": "cjs/index.js",
   "module": "es/index.js",
   "react-native": "native/index.js",
   "unpkg": "umd/index.js",
   "types": "index.d.ts",
   "files": ["umd", "es", "cjs", "native", "index.d.ts"],
-  "repository": "https://github.com/facebookexperimental/Recoil.git",
+  "repository": "https://github.com/UbaidUllah9962/modern-recoil.git",
   "license": "MIT",
   "dependencies": {
     "hamt_plus": "1.0.2"

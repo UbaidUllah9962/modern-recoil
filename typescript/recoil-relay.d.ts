@@ -19,7 +19,7 @@
  import * as React from 'react';
  import {
    RecoilState, AtomEffect, GetRecoilValue, SerializableParam,
- } from 'recoil';
+ } from 'modern-recoil';
  import {
    IEnvironment,
    Variables,

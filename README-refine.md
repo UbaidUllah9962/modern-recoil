@@ -1,8 +1,8 @@
-# Refine &middot; [![NPM Version](https://img.shields.io/npm/v/@recoiljs/refine)](https://www.npmjs.com/package/@recoiljs/refine) [![Node.js CI](https://github.com/facebookexperimental/Recoil/workflows/Node.js%20CI/badge.svg)](https://github.com/facebookexperimental/Recoil/actions) [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/facebookexperimental/Recoil/blob/main/LICENSE) [![Follow on Twitter](https://img.shields.io/twitter/follow/recoiljs?label=Follow%20Recoil&style=social)](https://twitter.com/recoiljs)
+# Refine &middot; [![NPM Version](https://img.shields.io/npm/v/modern-recoil-refine)](https://www.npmjs.com/package/modern-recoil-refine) [![Node.js CI](https://github.com/UbaidUllah9962/modern-recoil/actions/workflows/nodejs.yml/badge.svg)](https://github.com/UbaidUllah9962/modern-recoil/actions) [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/UbaidUllah9962/modern-recoil/blob/main/LICENSE)
 
 **Refine** is a type-refinement / validator combinator library for mixed / unknown values in Flow or TypeScript.
 
-Refine is currently released as [@recoiljs/refine](https://www.npmjs.com/package/@recoiljs/refine) on NPM.
+Refine is currently released as [modern-recoil-refine](https://www.npmjs.com/package/modern-recoil-refine) on NPM.
 
 Please see the [**Refine Documentation**](https://recoiljs.org/docs/refine/Introduction). To get started learning about Refine, check out the documentation on the core concepts of [Utilities](https://recoiljs.org/docs/refine/api/Utilities) and [Checkers](https://recoiljs.org/docs/refine/api/Checkers).
 
@@ -66,7 +66,7 @@ if (result != null) {
 
 ## Usage in Recoil Sync
 
-The **Recoil Sync** library leverages **Refine** for type refinement, input validation, and upgrading types for backward compatibility. See the [`recoil-sync` docs](https://recoiljs.org/docs/recoil-sync/introduction) for more details.
+The **Recoil Sync** library leverages **Refine** for type refinement, input validation, and upgrading types for backward compatibility. See the [`modern-recoil-sync` docs](https://recoiljs.org/docs/recoil-sync/introduction) for more details.
 
 ## Installation
 

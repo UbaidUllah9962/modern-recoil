@@ -21,7 +21,7 @@ const externalLibs = [
   'react',
   'react-dom',
   'react-native',
-  'recoil',
+  'modern-recoil',
   'transit-js',
   'relay-runtime',
   'react-relay',
@@ -54,7 +54,7 @@ const commonPlugins = [
         return {id: 'react-native', external: true};
       }
       if (source === 'Recoil') {
-        return {id: 'recoil', external: true};
+        return {id: 'modern-recoil', external: true};
       }
       return null;
     },
@@ -96,11 +96,12 @@ const productionPlugins = [
 
 const nativePlugins = commonPlugins.map(plugin =>
   // Replace the default nodeResolvePlugin
-  plugin !== nodeResolvePlugin ? plugin :
-    nodeResolve({
-      ...defaultNodeResolveConfig,
-      extensions: ['.native.js', '.js'],
-    })
+  plugin !== nodeResolvePlugin
+    ? plugin
+    : nodeResolve({
+        ...defaultNodeResolveConfig,
+        extensions: ['.native.js', '.js'],
+      }),
 );
 
 export function createInputOption(buildType, folder, inputFile) {
@@ -116,19 +117,19 @@ export function createInputOption(buildType, folder, inputFile) {
         input: `packages/${folder}/${inputFile}`,
         external: externalLibs,
         plugins: developmentPlugins,
-        };
+      };
     case 'prod':
       return {
         input: `packages/${folder}/${inputFile}`,
         external: externalLibs,
         plugins: productionPlugins,
-        };
+      };
     case 'native':
       return {
         input: `packages/${folder}/${inputFile}`,
         external: externalLibs,
         plugins: nativePlugins,
-        };
+      };
     default:
       throw new Error(`Unknown input type: ${buildType}`);
   }
@@ -139,7 +140,7 @@ const BUILD_TARGET = 'build';
 const globals = {
   react: 'React',
   'react-dom': 'ReactDOM',
-  recoil: 'Recoil',
+  'modern-recoil': 'Recoil',
   'transit-js': 'transit',
   'relay-runtime': 'relay-runtime',
   'react-relay': 'react-relay',

@@ -1,0 +1,15 @@
+{
+  "name": "recoil-react-19-types-test",
+  "private": true,
+  "description": "Checks the type definitions with React 19, which needs a newer TypeScript than dtslint supports",
+  "license": "MIT",
+  "scripts": {
+    "test": "tsc -p ."
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-relay": "18.2.1",
+    "@types/relay-runtime": "20.1.1",
+    "typescript": "5.9.3"
+  }
+}

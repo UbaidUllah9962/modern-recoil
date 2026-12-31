@@ -15,6 +15,7 @@ import type {Snapshot} from '../../core/Recoil_Snapshot';
 import type {RecoilCallbackInterface} from '../Recoil_useRecoilCallback';
 
 const {
+  IS_REACT_19_OR_LATER,
   getRecoilTestFn,
 } = require('recoil-shared/__test_utils__/Recoil_TestingUtils');
 
@@ -412,7 +413,11 @@ testRecoil('Updates are batched', () => {
 
 // Test that we always get a consistent instance of the callback function
 // from useRecoilCallback() when it is memoizaed
-testRecoil('Consistent callback function', () => {
+testRecoil('Consistent callback function', ({strictMode}) => {
+  // React 19 reuses refs from the first of the StrictMode double renders, so an
+  // unmemoized callback from the second render doesn't match the ref.
+  const reusesRefs = IS_REACT_19_OR_LATER && strictMode;
+
   let setIteration;
   const Component = () => {
     const [iteration, _setIteration] = useState(0);
@@ -420,9 +425,11 @@ testRecoil('Consistent callback function', () => {
 
     const callback = useRecoilCallback(() => () => {});
     const callbackRef = useRef(callback);
-    iteration
-      ? expect(callback).not.toBe(callbackRef.current)
-      : expect(callback).toBe(callbackRef.current);
+    if (iteration) {
+      expect(callback).not.toBe(callbackRef.current);
+    } else if (!reusesRefs) {
+      expect(callback).toBe(callbackRef.current);
+    }
 
     const callbackMemoized = useRecoilCallback(() => () => {}, []);
     const callbackMemoizedRef = useRef(callbackMemoized);
