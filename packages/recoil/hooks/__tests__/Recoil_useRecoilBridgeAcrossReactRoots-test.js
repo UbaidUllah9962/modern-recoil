@@ -87,6 +87,8 @@ testRecoil(
       </RecoilRoot>,
     );
 
+    // React 19 doesn't flush the nested root until after the outer act().
+    await act(async () => {});
     expect(container.textContent).toEqual('"INITIALIZE""INITIALIZE"');
 
     act(() => setAtom('SET'));
@@ -94,7 +96,7 @@ testRecoil(
   },
 );
 
-testRecoil('StoreID matches bridged store', () => {
+testRecoil('StoreID matches bridged store', async () => {
   function RecoilStoreID({storeIDRef}: {storeIDRef: {current: ?StoreID}}) {
     storeIDRef.current = useRecoilStoreID();
     return null;
@@ -112,6 +114,8 @@ testRecoil('StoreID matches bridged store', () => {
       RENDER
     </>,
   );
+  // React 19 doesn't flush the nested root until after the outer act().
+  await act(async () => {});
   expect(c.textContent).toEqual('RENDER');
   expect(rootStoreIDRef.current).toBe(nestedStoreIDRef.current);
   expect(rootStoreIDRef.current).not.toBe(null);
