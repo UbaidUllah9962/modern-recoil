@@ -36,6 +36,10 @@ function MyComponent() {
 
 Please see the [Recoil installation guide](https://recoiljs.org/docs/introduction/installation) for installing Recoil and the [Relay documentation](https://relay.dev/docs/getting-started/installation-and-setup/) for installing and setting up the Relay library, GraphQL compiler, Babel plugin, and ESLint plugin.  Then add `recoil-relay` as a dependency.
 
+### React 19
+
+`recoil-relay` does not support React 19 yet. It is developed and tested with `react-relay` 13, which crashes when it is imported with React 19. Newer versions of `react-relay` have not been tested with `recoil-relay`. Please use React 18 or older with `recoil-relay` for now.
+
 ## Contributing
 
 Development of Recoil happens in the open on GitHub, and we are grateful to the community for contributing bugfixes and improvements. Read below to learn how you can take part in improving Recoil.

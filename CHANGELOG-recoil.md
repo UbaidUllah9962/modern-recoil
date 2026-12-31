@@ -3,6 +3,8 @@
 ## UPCOMING
 **_Add new changes here as they land_**
 
+- Add support for React 19. Fixes a crash when reading Recoil state, as React 19 removed the internals used to detect `useSyncExternalStore()` support. `recoil-relay` does not support React 19 yet.
+
 ## 0.7.7 (2023-03-01)
 
 - Fix potential unhandled promise rejection in `useRecoilCallback()` (#2075)
