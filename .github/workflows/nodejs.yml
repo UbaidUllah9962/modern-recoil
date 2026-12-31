@@ -54,3 +54,22 @@ jobs:
         # Names must be unique for each job in the matrix
         name: package-${{ matrix.os }}-node${{ matrix.node-version }}-react${{ matrix.react }}
         path: "build/recoil/*.tgz"
+
+  # Separate as the React 19 types need a newer TypeScript than dtslint supports
+  react-19-types:
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: typescript/react-19
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Use Node.js 22.x
+      uses: actions/setup-node@v7
+      with:
+        node-version: 22.x
+    - run: npm i -g yarn
+    - run: yarn install --frozen-lockfile
+    - run: yarn test
