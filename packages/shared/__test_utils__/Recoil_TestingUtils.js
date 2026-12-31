@@ -124,17 +124,40 @@ type ReactAbstractElement<Props> = React.Element<
   React.AbstractComponent<Props>,
 >;
 
+// React 19 removed ReactDOM.render(), so legacy roots are not available.
+function isLegacyModeAvailable(): boolean {
+  return ReactDOM.render != null;
+}
+
+// ReactDOM.render() reuses the root when rendering to the same container again.
+// Do the same for tests which don't select a mode when using React 19.
+const legacyFallbackRoots: WeakMap<
+  HTMLElement,
+  {+render: React.Node => void, ...},
+> = new WeakMap();
+
 function renderLegacyReactRoot<Props>(
   container: HTMLElement,
   contents: ReactAbstractElement<Props>,
 ) {
+  if (!isLegacyModeAvailable()) {
+    // $FlowFixMe[not-a-function] unstable_createRoot is not part of react-dom typing // @oss-only
+    const root = legacyFallbackRoots.get(container) ?? createRoot(container);
+    legacyFallbackRoots.set(container, root);
+    root.render(contents);
+    return;
+  }
   ReactDOM.render(contents, container); // @oss-only
   // @fb-only: ReactDOM.render(contents, container, 'Recoil_TestingUtils.js');
 }
 
 // @fb-only: const createRoot = ReactDOMComet.createRoot;
 // $FlowFixMe[prop-missing] unstable_createRoot is not part of react-dom typing // @oss-only
-const createRoot = ReactDOM.createRoot ?? ReactDOM.unstable_createRoot; // @oss-only
+const reactDOMCreateRoot = ReactDOM.createRoot ?? ReactDOM.unstable_createRoot; // @oss-only
+// React 19 only exports createRoot() from react-dom/client // @oss-only
+const createRoot = isLegacyModeAvailable() // @oss-only
+  ? reactDOMCreateRoot // @oss-only
+  : require('react-dom/client').createRoot; // @oss-only
 
 function isConcurrentModeAvailable(): boolean {
   return createRoot != null;
@@ -393,8 +416,10 @@ const testGKs =
     if (QUICK_TEST) {
       runTests({strictMode: false, concurrentMode: true});
     } else {
-      runTests({strictMode: false, concurrentMode: false});
-      runTests({strictMode: true, concurrentMode: false});
+      if (isLegacyModeAvailable()) {
+        runTests({strictMode: false, concurrentMode: false});
+        runTests({strictMode: true, concurrentMode: false});
+      }
       if (isConcurrentModeAvailable()) {
         runTests({strictMode: false, concurrentMode: true});
         // 2020-12-20: The internal <StrictMode> isn't yet enabled to run effects
