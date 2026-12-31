@@ -21,6 +21,7 @@ import type {PersistenceSettings} from '../../recoil_values/Recoil_atom';
 import type {Node} from 'react';
 
 const {
+  IS_REACT_19_OR_LATER,
   getRecoilTestFn,
 } = require('recoil-shared/__test_utils__/Recoil_TestingUtils');
 
@@ -368,7 +369,7 @@ describe('Render counts', () => {
 
   testRecoil(
     'Component does not re-read atom when rendered due to another atom changing, parent re-render, or other state change',
-    () => {
+    ({strictMode}) => {
       // useSyncExternalStore() will always call getSnapshot() to see if it has
       // mutated between render and commit.
       if (
@@ -403,12 +404,19 @@ describe('Render counts', () => {
         recoilComponentGetRecoilValueCount_FOR_TESTING.current;
       expect(initialCalls).toBeGreaterThan(0);
 
+      // React 19 calls state updaters an extra time in StrictMode.  The updates
+      // queued when mounting are processed by the next render, once for each of
+      // the two atoms and two StrictMode effects.
+      const extraUpdaters = IS_REACT_19_OR_LATER && strictMode;
+      const extraMountCalls = extraUpdaters ? 4 : 0;
+      const extraSetCalls = extraUpdaters ? 1 : 0;
+
       // No re-read when setting local state on the component:
       act(() => {
         setLocal(1);
       });
       expect(recoilComponentGetRecoilValueCount_FOR_TESTING.current).toBe(
-        initialCalls,
+        initialCalls + extraMountCalls,
       );
 
       // No re-read when setting local state on its parent causing it to re-render:
@@ -416,7 +424,7 @@ describe('Render counts', () => {
         setParentLocal(1);
       });
       expect(recoilComponentGetRecoilValueCount_FOR_TESTING.current).toBe(
-        initialCalls,
+        initialCalls + extraMountCalls,
       );
 
       // Setting an atom causes a re-read for that atom only, not others:
@@ -424,7 +432,7 @@ describe('Render counts', () => {
         setA(1);
       });
       expect(recoilComponentGetRecoilValueCount_FOR_TESTING.current).toBe(
-        initialCalls + 1,
+        initialCalls + extraMountCalls + 1 + extraSetCalls,
       );
     },
   );

@@ -23,6 +23,7 @@ import type {WrappedValue} from 'Recoil_Wrapper';
 import type {Node} from 'react';
 
 const {
+  IS_REACT_19_OR_LATER,
   getRecoilTestFn,
 } = require('recoil-shared/__test_utils__/Recoil_TestingUtils');
 
@@ -1550,6 +1551,8 @@ describe('Async Selectors', () => {
     async ({gks, strictMode, concurrentMode}) => {
       const BASE_CALLS = baseRenderCount(gks);
       const sm = strictMode && concurrentMode ? 2 : 1;
+      // React 19 StrictMode doesn't double effects when suspending again.
+      const resuspendCalls = IS_REACT_19_OR_LATER ? 1 : sm;
 
       const myAtom = atom({
         key: `atom${nextID++}`,
@@ -1584,7 +1587,7 @@ describe('Async Selectors', () => {
       act(() => jest.runAllTimers());
       await flushPromisesAndTimers();
       expect(container.textContent).toEqual('loading');
-      expect(suspense).toHaveBeenCalledTimes(1 * sm);
+      expect(suspense).toHaveBeenCalledTimes(resuspendCalls);
       expect(commit).toHaveBeenCalledTimes(BASE_CALLS + 1);
 
       // Setting selector back to the previous state before it was pending should
@@ -1593,7 +1596,7 @@ describe('Async Selectors', () => {
       act(() => jest.runAllTimers());
       await flushPromisesAndTimers();
       expect(container.textContent).toEqual('0');
-      expect(suspense).toHaveBeenCalledTimes(1 * sm);
+      expect(suspense).toHaveBeenCalledTimes(resuspendCalls);
       expect(commit).toHaveBeenCalledTimes(BASE_CALLS + 2);
 
       // Setting selector to a new state "1" should update and re-render
@@ -1601,7 +1604,7 @@ describe('Async Selectors', () => {
       act(() => jest.runAllTimers());
       await flushPromisesAndTimers();
       expect(container.textContent).toEqual('1');
-      expect(suspense).toHaveBeenCalledTimes(1 * sm);
+      expect(suspense).toHaveBeenCalledTimes(resuspendCalls);
       expect(commit).toHaveBeenCalledTimes(BASE_CALLS + 3);
 
       // Setting selector to the same value "1" should avoid a re-render
@@ -1609,7 +1612,7 @@ describe('Async Selectors', () => {
       act(() => jest.runAllTimers());
       await flushPromisesAndTimers();
       expect(container.textContent).toEqual('1');
-      expect(suspense).toHaveBeenCalledTimes(1 * sm);
+      expect(suspense).toHaveBeenCalledTimes(resuspendCalls);
       expect(commit).toHaveBeenCalledTimes(
         BASE_CALLS +
           3 +
@@ -2556,6 +2559,8 @@ describe('Counts', () => {
       async ({gks, strictMode, concurrentMode}) => {
         const BASE_CALLS = baseRenderCount(gks);
         const sm = strictMode && concurrentMode ? 2 : 1;
+        // React 19 StrictMode doesn't double effects when suspending again.
+        const resuspendCalls = IS_REACT_19_OR_LATER ? 1 : sm;
 
         jest.useFakeTimers();
         const anAtom = counterAtom();
@@ -2579,12 +2584,12 @@ describe('Counts', () => {
         act(() => updateValue(1));
         act(() => jest.runAllTimers());
         await flushPromisesAndTimers();
-        expect(suspense).toHaveBeenCalledTimes(2 * sm);
+        expect(suspense).toHaveBeenCalledTimes(sm + resuspendCalls);
         expect(commit).toHaveBeenCalledTimes(BASE_CALLS + 2);
         // Returning to a seen value does not cause the loading state:
         act(() => updateValue(0));
         await flushPromisesAndTimers();
-        expect(suspense).toHaveBeenCalledTimes(2 * sm);
+        expect(suspense).toHaveBeenCalledTimes(sm + resuspendCalls);
         expect(commit).toHaveBeenCalledTimes(BASE_CALLS + 3);
       },
     );

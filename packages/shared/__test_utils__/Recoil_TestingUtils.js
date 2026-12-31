@@ -53,6 +53,9 @@ const StrictMode = React.StrictMode; // @oss-only
 
 const QUICK_TEST = false;
 
+// For tests where the expected React behavior itself is different.
+const IS_REACT_19_OR_LATER: boolean = parseInt(React.version, 10) >= 19;
+
 // @fb-only: const IS_INTERNAL = true;
 const IS_INTERNAL = false; // @oss-only
 
@@ -500,4 +503,5 @@ module.exports = {
   flushPromisesAndTimers,
   getRecoilTestFn,
   IS_INTERNAL,
+  IS_REACT_19_OR_LATER,
 };
