@@ -18,34 +18,40 @@ jobs:
       matrix:
         node-version: [16.x, 18.x]
         os: [ubuntu-latest, windows-latest, macOS-latest]
-        react: ['17.0.2', '18.1.0']
+        react: ['17.0.2', '18.1.0', '19.3.1']
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
     - run: npm i -g yarn
     - run: cd packages-ext/recoil-devtools && yarn install --frozen-lockfile
     - run: yarn install --frozen-lockfile
-    - name: Install React (Unix/Mac)
+    - name: Use React ${{ matrix.react }}
       run: >
-       sed -i'' -e 's/\("react\(-dom\)\{0,1\}\(-test-renderer\)\{0,1\}": "\).*"/\1${{ matrix.react }}"/g' package.json
-      if: matrix.os != 'windows-latest'
-    - name: Install React (Windows)
-      run: >
-       sed -i 's/\(""react\(-dom\)\\{0,1\\}\(-test-renderer\)\\{0,1\\}"": ""\).*""/\1${{ matrix.react }}""/g' package.json
-      if: matrix.os == 'windows-latest'
+       sed -i.bak -e 's/\("react\(-dom\)\{0,1\}\(-test-renderer\)\{0,1\}": "\).*"/\1${{ matrix.react }}"/g' package.json
+      shell: bash
     - run: yarn install
+    - name: Check React version
+      run: test "$(node -p "require('react').version + require('react-dom').version")" = "${{ matrix.react }}${{ matrix.react }}"
+      shell: bash
     - run: yarn flow
-    - run: yarn test:typescript
+    # dtslint can't load the typescript@next it installs by default
+    - run: yarn test:typescript --localTs node_modules/typescript/lib
     - run: yarn test
+      if: ${{ !startsWith(matrix.react, '19.') }}
+    # recoil-relay is not tested as react-relay 13 doesn't support React 19
+    - name: yarn test (React 19)
+      run: yarn jest packages/recoil/ packages/recoil-sync packages/refine packages/shared
+      if: ${{ startsWith(matrix.react, '19.') }}
     - run: yarn lint
     - run: yarn build
     - run: yarn run pack
     - name: Create package
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v7
       with:
-        name: package
+        # Names must be unique for each job in the matrix
+        name: package-${{ matrix.os }}-node${{ matrix.node-version }}-react${{ matrix.react }}
         path: "build/recoil/*.tgz"
