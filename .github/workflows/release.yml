@@ -1,0 +1,92 @@
+# Publishes modern-recoil, modern-recoil-sync and modern-recoil-refine to npm
+# when a version tag such as v0.8.0-alpha.1 is pushed.
+#
+# This uses npm trusted publishing, so there is no npm token to store. Each
+# package needs a trusted publisher on npmjs.com which names this file and
+# allows `npm publish`: https://docs.npmjs.com/trusted-publishers
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24.x
+        package-manager-cache: false
+    - name: Check the tag matches the package versions
+      run: |
+        for dir in refine recoil recoil-sync; do
+          version="$(node -p "require('./packages/$dir/package-for-release.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::packages/$dir is at $version, but the tag is $GITHUB_REF_NAME"
+            exit 1
+          fi
+        done
+    - run: npm i -g yarn@1
+    # The prepare script replaces the locked React with the latest version,
+    # which doesn't match the locked react-dom
+    - run: yarn install --frozen-lockfile --ignore-scripts
+    - run: yarn test
+    - run: yarn build
+    - uses: actions/upload-artifact@v7
+      with:
+        name: build
+        path: build
+        if-no-files-found: error
+
+  # Separate so that only this job, which doesn't run any dependencies, is able
+  # to publish
+  publish:
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+
+    steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24.x
+        registry-url: https://registry.npmjs.org
+        package-manager-cache: false
+    - uses: actions/download-artifact@v8
+      with:
+        name: build
+        path: build
+    - name: Publish to npm
+      # modern-recoil-sync depends on modern-recoil-refine, so it goes last.
+      # Published versions are skipped so that a failed release can be re-run.
+      run: |
+        for dir in refine recoil recoil-sync; do
+          name="$(node -p "require('./build/$dir/package.json').name")"
+          version="$(node -p "require('./build/$dir/package.json').version")"
+          # 0.8.0-alpha.1 is tagged as alpha, and 0.8.0 as latest
+          tag="$(node -p "'$version'.split('-')[1]?.split('.')[0] ?? 'latest'")"
+          if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
+            echo "$name@$version is already published"
+          else
+            npm publish "./build/$dir" --access public --tag "$tag"
+          fi
+        done
