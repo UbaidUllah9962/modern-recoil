@@ -3,8 +3,17 @@
 ## UPCOMING
 **_Add new changes here as they land_**
 
+## 0.8.0-alpha.0 (2026-12-31)
+
 - **Breaking:** Rename the package from `recoil` to `modern-recoil`, as this is now a community-maintained fork. The API is unchanged.
 - Add support for React 19. Fixes a crash when reading Recoil state, as React 19 removed the internals used to detect `useSyncExternalStore()` support. `modern-recoil-relay` does not support React 19 yet.
+
+This release also includes changes which were made in the original repository after 0.7.7, but never released:
+
+- **Breaking:** `<RecoilRoot>` now has its own `<Suspense>` boundary. If a component suspends and the only `<Suspense>` is outside of `<RecoilRoot>`, then nothing is rendered while loading and a warning is logged. Add a `<Suspense>` inside of `<RecoilRoot>` to show a fallback. (facebookexperimental/Recoil#2244)
+- Fix updating downstream selectors when an atom is initialized with a promise. (facebookexperimental/Recoil#2211)
+- Allow the updater form of `setSelf()` in atom effects to return a promise when initializing an atom in the TypeScript and Flow types. (facebookexperimental/Recoil#2209)
+- Remove support for the experimental `useMutableSource()` API from React pre-releases. (facebookexperimental/Recoil#2252)
 
 ## 0.7.7 (2023-03-01)
 

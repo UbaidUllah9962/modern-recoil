@@ -37,7 +37,7 @@ yarn add modern-recoil
 | `modern-recoil` | `recoil` | Yes |
 | [`modern-recoil-sync`](https://github.com/UbaidUllah9962/modern-recoil/blob/main/README-recoil-sync.md) | `recoil-sync` | Yes |
 | [`modern-recoil-refine`](https://github.com/UbaidUllah9962/modern-recoil/blob/main/README-refine.md) | `@recoiljs/refine` | Yes |
-| [`modern-recoil-relay`](https://github.com/UbaidUllah9962/modern-recoil/blob/main/README-recoil-relay.md) | `recoil-relay` | Not yet |
+| [`modern-recoil-relay`](https://github.com/UbaidUllah9962/modern-recoil/blob/main/README-recoil-relay.md) | `recoil-relay` | Not yet (not published to npm) |
 
 ### Migrating from Recoil
 
@@ -49,6 +49,18 @@ Replace the packages and update the imports:
 ```
 
 Don't use `recoil` and `modern-recoil` together in the same app. They are separate copies which don't share state, so atoms from one don't work in the `<RecoilRoot>` of the other. This includes other libraries which import `recoil`.
+
+#### Check your `<Suspense>` boundaries
+
+Unlike Recoil 0.7.7, `<RecoilRoot>` has its own `<Suspense>` boundary. If a component suspends and the only `<Suspense>` is outside of `<RecoilRoot>`, then nothing is rendered while loading and a warning is logged. Put a `<Suspense>` inside of `<RecoilRoot>` to show your fallback:
+
+```jsx
+<RecoilRoot>
+  <Suspense fallback={<Loading />}>
+    <App />
+  </Suspense>
+</RecoilRoot>
+```
 
 ## Contributing
 

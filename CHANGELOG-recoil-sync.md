@@ -3,6 +3,8 @@
 ## UPCOMING
 **_Add new changes here as they land_**
 
+## 0.8.0-alpha.0 (2026-12-31)
+
 - **Breaking:** Rename the package from `recoil-sync` to `modern-recoil-sync`, as this is now a community-maintained fork. It now depends on `modern-recoil` and `modern-recoil-refine`.
 - Migrate from deprecated `substr()` to `substring()` for browser support (#2089)
 

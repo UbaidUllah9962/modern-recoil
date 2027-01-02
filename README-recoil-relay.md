@@ -34,6 +34,8 @@ function MyComponent() {
 
 ## Installation
 
+`modern-recoil-relay` is not published to npm yet. Once it is available:
+
 Install `modern-recoil` and see the [Relay documentation](https://relay.dev/docs/getting-started/installation-and-setup/) for installing and setting up the Relay library, GraphQL compiler, Babel plugin, and ESLint plugin.  Then add `modern-recoil-relay` as a dependency.
 
 ### React 19

@@ -3,7 +3,10 @@
 ## UPCOMING
 **_Add new changes here as they land_**
 
+## 0.8.0-alpha.0 (2026-12-31)
+
 - **Breaking:** Rename the package from `@recoiljs/refine` to `modern-recoil-refine`, as this is now a community-maintained fork.
+- Add `enumObject()` checker for the values of an enum object. It is not in the TypeScript types yet.
 
 ## 0.1.1 (2022-08-17)
 
